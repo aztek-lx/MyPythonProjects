@@ -115,3 +115,4 @@ while not finished:
             )
 
     time.sleep(0.1)
+turtle.mainloop()
