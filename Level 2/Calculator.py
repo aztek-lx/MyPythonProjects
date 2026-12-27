@@ -1,13 +1,13 @@
 import tkinter as tk
 
-# setup
+# --- App setup ---
 app = tk.Tk()
 app.title("Calc")
 app.geometry("320x360")
 app.resizable(False, False)
 app.configure(bg="#1e1f24")
 
-# buttons
+# --- Button handlers ---
 def handle_digit(digit):
     current_value = input_display.cget("text")
     input_display.configure(text=current_value + str(digit))
@@ -35,12 +35,10 @@ def calculate_result():
     except:
         input_display.configure(text="ERROR !!!")
 
-# GUI
+# --- Displays ---
 history_display = tk.Label(
     app,
-    text="",
-    bg="#2b2d36",
-    fg="#a0a4b8",
+    text="", bg="#2b2d36", fg="#a0a4b8",
     font=("Helvetica", 11),
     width=30,
     height=2,
@@ -52,8 +50,7 @@ history_display.grid(row=0, column=0, columnspan=5, padx=6, pady=(8, 2), sticky=
 
 input_display = tk.Label(
     app,
-    text="",
-    bg="#2b2d36",
+    text="", bg="#2b2d36",
     fg="#ffffff",
     font=("Helvetica", 18, "bold"),
     width=16,
@@ -64,7 +61,7 @@ input_display = tk.Label(
 )
 input_display.grid(row=1, column=0, columnspan=5, padx=6, pady=(0, 8), sticky=tk.NSEW)
 
-# numpad
+# --- Keypad ---
 num_bg = "#3a3d4a"
 op_bg = "#4b5267"
 clear_bg = "#8f3d46"
